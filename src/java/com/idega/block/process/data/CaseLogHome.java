@@ -42,6 +42,8 @@ public interface CaseLogHome extends IDOHome {
 	 */
 	public Collection<CaseLog> findAllCaseLogsByCaseOrderedByDate(Case aCase) throws FinderException;
 
+	public Collection<CaseLog> findAllCasesLogsByCasesIds(Collection<Integer> casesIds) throws FinderException;
+
 	/**
 	 * @see com.idega.block.process.data.CaseLogBMPBean#ejbFindLastCaseLogForCase
 	 */

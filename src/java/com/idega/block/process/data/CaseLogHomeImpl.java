@@ -61,6 +61,14 @@ public class CaseLogHomeImpl extends IDOFactory implements CaseLogHome {
 	}
 
 	@Override
+	public Collection<CaseLog> findAllCasesLogsByCasesIds(Collection<Integer> casesIds) throws FinderException {
+		com.idega.data.IDOEntity entity = this.idoCheckOutPooledEntity();
+		java.util.Collection<?> ids = ((CaseLogBMPBean) entity).ejbFindAllCasesLogsByCasesIds(casesIds);
+		this.idoCheckInPooledEntity(entity);
+		return this.getEntityCollectionForPrimaryKeys(ids);
+	}
+
+	@Override
 	public CaseLog findLastCaseLogForCase(Case aCase) throws FinderException {
 		com.idega.data.IDOEntity entity = this.idoCheckOutPooledEntity();
 		Object pk = ((CaseLogBMPBean) entity).ejbFindLastCaseLogForCase(aCase);

@@ -10,6 +10,7 @@ import com.idega.data.GenericEntity;
 import com.idega.data.IDOException;
 import com.idega.data.IDOFinderException;
 import com.idega.data.IDOQuery;
+import com.idega.data.query.InCriteria;
 import com.idega.data.query.MatchCriteria;
 import com.idega.data.query.SelectQuery;
 import com.idega.data.query.Table;
@@ -18,6 +19,7 @@ import com.idega.user.data.Group;
 import com.idega.user.data.User;
 import com.idega.util.CoreConstants;
 import com.idega.util.IWTimestamp;
+import com.idega.util.ListUtil;
 import com.idega.util.StringUtil;
 
 /**
@@ -188,6 +190,19 @@ public class CaseLogBMPBean extends GenericEntity implements CaseLog {
 		query.addColumn(new WildCardColumn());
 		query.addCriteria(new MatchCriteria(table, COLUMN_CASE_ID, MatchCriteria.EQUALS, aCase));
 		query.addOrder(table, COLUMN_TIMESTAMP, false);
+		return super.idoFindPKsByQuery(query);
+	}
+
+	public Collection<?> ejbFindAllCasesLogsByCasesIds(Collection<Integer> casesIds) throws FinderException {
+		if (ListUtil.isEmpty(casesIds)) {
+			return Collections.emptyList();
+		}
+
+		Table table = new Table(this);
+		SelectQuery query = new SelectQuery(table);
+		query.addColumn(new WildCardColumn());
+		query.addCriteria(new InCriteria(table.getColumn(COLUMN_CASE_ID), casesIds));
+		query.addOrder(table, COLUMN_TIMESTAMP, true);
 		return super.idoFindPKsByQuery(query);
 	}
 
