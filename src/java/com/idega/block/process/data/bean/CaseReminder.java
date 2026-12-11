@@ -20,13 +20,12 @@ import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
 import javax.persistence.Table;
 
-import org.hsqldb.lib.StringUtil;
-
 import com.idega.block.process.data.model.ReminderModel;
 import com.idega.user.data.bean.User;
 import com.idega.util.CoreConstants;
 import com.idega.util.DBUtil;
 import com.idega.util.ListUtil;
+import com.idega.util.StringUtil;
 
 @Entity
 @Table(name = CaseReminder.TABLE_NAME)
